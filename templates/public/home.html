@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Clear UK Mortgage Pathways | Keesha Mortgage Vault{% endblock %}
+
+{% block content %}
+
+<!-- Hero banner -->
+<section class="bg-navy text-white py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-4">
+    <h1 class="text-3xl md:text-5xl font-bold">Clear UK Mortgage Pathways</h1>
+    <p class="mt-4 text-lg text-gray-200 max-w-2xl">
+      Independent mortgage advice from a CeMAP-qualified broker, helping you find the right route to your home.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+      <a href="#calculator" class="bg-gold text-navy font-semibold px-6 py-3 rounded text-center hover:opacity-90">
+        Download Free Guide
+      </a>
+      <a href="#consultation" class="border border-gold text-gold font-semibold px-6 py-3 rounded text-center hover:bg-gold hover:text-navy">
+        Book Free Consultation
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Service cards (from PostgreSQL) -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy">How we can help</h2>
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {% for service in services %}
+    <div class="border border-gray-200 rounded-lg p-6 shadow-sm">
+      <h3 class="text-lg font-semibold text-navy">{{ service.title }}</h3>
+      <p class="mt-3 text-gray-600 text-sm">{{ service.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Why choose an independent broker -->
+<section class="bg-gray-50 py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl md:text-3xl font-bold text-navy">Why choose an independent broker?</h2>
+    <div class="mt-8 overflow-x-auto">
+      <table class="w-full text-left border border-gray-200 bg-white">
+        <thead class="bg-navy text-white">
+          <tr>
+            <th class="p-3">&nbsp;</th>
+            <th class="p-3">Independent broker</th>
+            <th class="p-3">Single bank</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          <tr class="border-t">
+            <td class="p-3 font-semibold">Range of lenders</td>
+            <td class="p-3">Whole-of-market choice</td>
+            <td class="p-3">Own products only</td>
+          </tr>
+          <tr class="border-t">
+            <td class="p-3 font-semibold">Advice tailored to you</td>
+            <td class="p-3">Yes</td>
+            <td class="p-3">Limited to bank policy</td>
+          </tr>
+          <tr class="border-t">
+            <td class="p-3 font-semibold">Help with paperwork</td>
+            <td class="p-3">Yes, start to completion</td>
+            <td class="p-3">Varies</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Client testimonials -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy">What clients say</h2>
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    {# SAMPLE CONTENT: invented testimonials, replace with real client feedback #}
+    <blockquote class="border-l-4 border-gold bg-gray-50 p-5">
+      <p class="text-gray-700">"Keesha explained every step clearly and made buying our first home feel manageable."</p>
+      <footer class="mt-3 text-sm font-semibold text-navy">Sample client, First Time Buyer</footer>
+    </blockquote>
+    <blockquote class="border-l-4 border-gold bg-gray-50 p-5">
+      <p class="text-gray-700">"She found us a better remortgage deal and handled all the paperwork."</p>
+      <footer class="mt-3 text-sm font-semibold text-navy">Sample client, Remortgage</footer>
+    </blockquote>
+    <blockquote class="border-l-4 border-gold bg-gray-50 p-5">
+      <p class="text-gray-700">"Clear, honest advice for our buy-to-let purchase from start to finish."</p>
+      <footer class="mt-3 text-sm font-semibold text-navy">Sample client, Landlord</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- Free guide and calculator (button target) -->
+<section id="calculator" class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-bold text-navy">Free Guide: Your Path to a Mortgage</h2>
+  {# SAMPLE CONTENT: replace with the real guide and calculator in a later week #}
+  <p class="mt-3 text-gray-700 max-w-3xl">
+    Our free guide explains how mortgages work, what deposit you need, how lenders assess
+    affordability and the steps from offer to completion. A mortgage calculator will be
+    added here soon.
+  </p>
+</section>
+
+<!-- Book a consultation (button target) -->
+<section id="consultation" class="bg-gray-50 py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-navy">Book a Free Consultation</h2>
+    {# SAMPLE CONTENT: replace with the real contact details and booking form #}
+    <p class="mt-3 text-gray-700 max-w-3xl">
+      Speak to Keesha about your plans. The first consultation is free and with no obligation.
+    </p>
+    <ul class="mt-4 text-gray-700 space-y-1">
+      <li><span class="font-semibold text-navy">Phone:</span> 020 0000 0000 (sample)</li>
+      <li><span class="font-semibold text-navy">Email:</span> hello@example.com (sample)</li>
+      <li><span class="font-semibold text-navy">Hours:</span> Mon-Fri, 9am to 5pm</li>
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

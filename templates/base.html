@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+<body class="min-h-screen flex flex-col bg-white text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-navy text-white">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold">
+        Keesha <span class="text-gold">Mortgage Vault</span>
+      </a>
+
+      <!-- Mobile menu button -->
+      <button id="menu-btn" class="md:hidden text-2xl" aria-label="Menu">&#9776;</button>
+
+      <!-- Navigation -->
+      <nav id="menu" class="hidden md:flex gap-6 items-center">
+        <a href="/" class="hover:text-gold">Home</a>
+        <a href="/about/" class="hover:text-gold">About</a>
+        <a href="#consultation" class="bg-gold text-navy font-semibold px-4 py-2 rounded hover:opacity-90">
+          Book Free Consultation
+        </a>
+      </nav>
+    </div>
+
+    <!-- Mobile navigation -->
+    <nav id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3">
+      <a href="/" class="hover:text-gold">Home</a>
+      <a href="/about/" class="hover:text-gold">About</a>
+      <a href="#consultation" class="bg-gold text-navy font-semibold px-4 py-2 rounded text-center">
+        Book Free Consultation
+      </a>
+    </nav>
+  </header>
+
+  <!-- Page content -->
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer with FCA disclaimer -->
+  <footer class="bg-navy text-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <p class="font-semibold text-gold">
+        Your home may be repossessed if you do not keep up repayments on your mortgage.
+      </p>
+      <p class="text-sm mt-3 text-gray-300">
+        &copy; Keesha Mortgage Vault. Authorised and regulated by the Financial Conduct Authority (FCA).
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
