@@ -51,3 +51,4 @@ Week 1 (M1): project setup, base templates and landing showcase.
 - `apps/portal/`, `apps/broker/` reserved for later weeks
 - `templates/` base template and page templates
 - `static/` Tailwind input and built CSS
+- `docs/ACCESS_PLAN.md` account and access plan (public, customer and staff access)
